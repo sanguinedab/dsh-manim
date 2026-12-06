@@ -35,7 +35,43 @@ Read individual rule files for detailed explanations and code examples:
 
 ## In DeepSeek Harness
 
-The `dsh-manim` plugin adds a `render_manim` tool. Pass the complete Python source in `code`, the class name in `scene_name` when the file defines several scenes, and `quality` as `draft` (fast preview), `standard` (default), or `high`. The tool writes the source, the MP4, and a storyboard contact sheet under `.dsh-manim/` in the workspace, and returns their paths. Show the storyboard inline in the reply and offer the MP4 as a file. Do not call the `manimgx` CLI through a shell unless you need `inspect` diagnostics or custom flags the tool does not expose.
+There is no wrapper tool. Write the scene to a file and call the CLI yourself:
+
+```bash
+manimgx render scene.py MyScene -o video.mp4 -r 1920x1080 --fps 60 --preset medium
+```
+
+Use `draft` (960x540) while iterating and `high` (1920x1080, 60 fps) for the
+final render. If `manimgx` is missing, load `manimgx-install` first. For layout
+problems, `manimgx inspect scene.py -t 1,3,5` checks the samples without writing
+a video.
+
+### Preview the MP4 inline
+
+`dsh-manim` renders a `manimgx-video` fence in two ways: while streaming it
+shows the code, and when complete it loads the workspace file and shows a
+`<video controls>` player. Emit the path relative to the workspace on the first
+line; an optional second line becomes the caption:
+
+````markdown
+```manimgx-video
+.dsh-manim/20261206-120000-Euler/video.mp4
+Euler's formula, rendered with ManimGX
+```
+````
+
+The path must stay inside the workspace and the file must be at most 32 MiB.
+Do not use `file://`, `http://`, or `data:` URLs in the fence. If the video is
+larger than 32 MiB, lower the resolution, shorten the scene, or offer it with
+the `present` tool instead.
+
+### Reply recipe
+
+1. Render with `manimgx render` using an absolute or workspace-relative path.
+2. Keep the `scene.py` and the MP4 together under `.dsh-manim/<timestamp>-<Scene>/`.
+3. Optionally embed `video.storyboard.png` to show the keyframes.
+4. Add the `manimgx-video` fence with the relative MP4 path and a short caption.
+5. Mention the scene file and render command so the result is reproducible.
 
 ## Working Examples
 

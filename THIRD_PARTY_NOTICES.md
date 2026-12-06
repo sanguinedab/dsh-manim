@@ -4,17 +4,7 @@
 
 ## ManimGX / manimgx
 
-The plugin renders through the [manimgx](https://manimgx.academa.ai) command-line engine, which is a separate program the user installs. `render_manim` only invokes it; `manimgx` itself is not distributed with this package.
-
-## manim_skill — manim-composer
-
-`skills/manim-composer/` is adapted from [adithya-s-k/manim_skill](https://github.com/adithya-s-k/manim_skill) by Adithya S Kolavi, MIT License:
-
-> MIT License
->
-> Copyright (c) 2026 Adithya S Kolavi (adithyaskolavi@gmail.com)
-
-The full upstream license text is kept at `skills/manim-composer/LICENSE.txt`.
+The agent renders through the [manimgx](https://manimgx.academa.ai) command-line engine, which is a separate program the user installs. `manimgx` is not distributed with this package.
 
 ## chalk — manimgx-best-practices
 

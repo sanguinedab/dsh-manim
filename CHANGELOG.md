@@ -4,18 +4,37 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres
 to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-06
+
+### Added
+
+- `manimgx-video` fence: a completed code fence whose first line is a
+  workspace-relative MP4 path now renders a native `<video>` player inline in
+  the reply. The second line is an optional caption. Files are read through
+  `workspaceFiles.readBytes`, capped at 32 MiB.
+- `manimgx-install` skill: finds an existing binary, installs manimgx with
+  `uv`, `pipx`, or a Python 3.13 venv, fixes `PATH`, and verifies a real render.
+- Client bundle (`client.js`) with `dsh.client` metadata, so the Web client and
+  desktop app can load the player.
 
 ### Changed
 
-- Rewrote the README around install and first use, and added a Simplified
-  Chinese translation in `README.zh.md`.
-- Pointed manimgx links at its documentation (`manimgx.academa.ai`) and listed
-  the supported install methods: npm, GitHub repository, or local directory.
+- The best-practices skill now calls `manimgx` directly, documents the render
+  command, and explains the `manimgx-video` fence.
+- Rewrote both READMEs around the three remaining pieces: manimgx installation,
+  the authoring skill, and inline video preview.
+- Bumped the package to 0.2.0 and simplified the plugin row to no configuration.
 - Replaced the sparse 720p demo storyboard with a six-frame 1080p Euler's
-  formula scene (`examples/euler.py`); every play ending now carries content.
+  formula scene (`examples/euler.py`).
 - Redrew the plugin detail preview as a three-frame storyboard with a player
   timeline, and updated the English and Chinese alt text to match it.
+
+### Removed
+
+- **Breaking:** the `render_manim` tool, its `quality`/`resolution`/`fps`
+  overrides, and the `manimgxPath` / `outputDir` / `timeoutMs` config keys. The
+  agent runs the `manimgx` CLI itself.
+- **Breaking:** the `manim-composer` planning skill and its third-party notice.
 
 ## [0.1.0] - 2026-12-06
 

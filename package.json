@@ -1,7 +1,7 @@
 {
   "name": "dsh-manim",
-  "version": "0.1.0",
-  "description": "DeepSeek Harness plugin: ManimGX authoring skills and a local render_manim tool that renders math and science animations in chat.",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness bundle for ManimGX: installs the local manimgx CLI, teaches scene authoring, and previews rendered MP4s inline in chat.",
   "license": "MIT",
   "author": "abab",
   "type": "module",
@@ -13,6 +13,7 @@
     "manimgx",
     "math",
     "animation",
+    "video",
     "skills"
   ],
   "repository": {
@@ -28,14 +29,17 @@
   },
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
     "index.js",
+    "client.js",
     "cordis.patch.yml",
     "locale",
     "docs",
+    "examples",
     "icon.svg",
     "skills",
     "LICENSE",
@@ -43,12 +47,19 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
-    "check": "node --check index.js",
+    "check": "node --check index.js && node --check client.js",
     "test": "node --test"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-workspace-files",
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
     }
   }
 }

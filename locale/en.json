@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Manim animations",
-    "description": "Teaches ManimGX scene authoring and narrative planning, then renders scenes to MP4 locally with the render_manim tool. Each render writes scene.py, video.mp4, and a storyboard contact sheet under .dsh-manim/ in the workspace. Show the storyboard inline in the reply and offer the video as a file. Renders need a manimgx executable; point plugin config manimgxPath at it when it is not on PATH. Nothing leaves the machine.",
+    "title": "ManimGX videos",
+    "description": "Adds skills for installing manimgx and authoring ManimGX scenes, and plays rendered MP4s inline in chat through a manimgx-video fence. The agent calls the local manimgx CLI directly; there is no wrapper tool and nothing leaves the machine.",
     "detail": "docs/DETAIL.md"
   }
 }
