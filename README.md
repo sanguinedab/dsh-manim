@@ -105,6 +105,15 @@ To smoke-test a real render, enable the bundle and ask for any scene; the tool p
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for license texts.
 
+## Releasing
+
+Bump `version` in `package.json`, move the `CHANGELOG.md` entries from
+`[Unreleased]` to the new version, commit, then publish a GitHub release for the
+matching tag (`v0.1.0`). The `Publish` workflow runs the tests and publishes to
+npm with provenance. It authenticates with the `NPM_TOKEN` repository secret;
+after the first publish you can switch to npm trusted publishing (OIDC) and
+remove that secret.
+
 ## Limitations
 
 - The storyboard is a still contact sheet, not a player. Inline video playback would need a client UI plugin; this version uses the file card.
