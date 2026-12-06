@@ -1,7 +1,7 @@
 {
   "name": "dsh-manim",
   "version": "0.2.0",
-  "description": "DeepSeek Harness bundle for ManimGX: installs the local manimgx CLI, teaches scene authoring, and previews rendered MP4s inline in chat.",
+  "description": "DeepSeek Harness bundle for ManimGX: a scene-authoring best-practices skill plus inline preview of rendered MP4s in chat.",
   "license": "MIT",
   "author": "abab",
   "type": "module",

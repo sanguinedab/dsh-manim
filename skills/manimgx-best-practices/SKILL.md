@@ -35,16 +35,9 @@ Read individual rule files for detailed explanations and code examples:
 
 ## In DeepSeek Harness
 
-There is no wrapper tool. Write the scene to a file and call the CLI yourself:
-
-```bash
-manimgx render scene.py MyScene -o video.mp4 -r 1920x1080 --fps 60 --preset medium
-```
-
-Use `draft` (960x540) while iterating and `high` (1920x1080, 60 fps) for the
-final render. If `manimgx` is missing, load `manimgx-install` first. For layout
-problems, `manimgx inspect scene.py -t 1,3,5` checks the samples without writing
-a video.
+The agent calls the `manimgx` CLI directly. There is no wrapper tool; installation
+and CLI examples live in the [official documentation](https://manimgx.academa.ai).
+Use `draft` while iterating and `high` for the final render.
 
 ### Preview the MP4 inline
 

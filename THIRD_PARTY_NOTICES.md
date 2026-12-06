@@ -4,7 +4,7 @@
 
 ## ManimGX / manimgx
 
-The agent renders through the [manimgx](https://manimgx.academa.ai) command-line engine, which is a separate program the user installs. `manimgx` is not distributed with this package.
+The agent renders through the [manimgx](https://manimgx.academa.ai) command-line engine, a separate program that is not distributed with this package.
 
 ## chalk — manimgx-best-practices
 

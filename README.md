@@ -2,31 +2,21 @@
 
 **English** | [简体中文](README.zh.md)
 
-ManimGX for DeepSeek Harness: install the local renderer, write ManimGX scenes, and preview the MP4 right in the reply.
+ManimGX for DeepSeek Harness: author better scenes with the best-practices skill, and preview the rendered MP4 right in the reply.
 
 ![Six frames from an Euler's formula animation rendered with ManimGX](docs/demo-storyboard.png)
 
 ## What you get
 
-- **`manimgx-install` skill** — checks, installs, and verifies the `manimgx` CLI.
 - **`manimgx-best-practices` skill** — ManimGX scene authoring, Typst math, camera, 3D, rendering, and inspection rules.
 - **Inline video preview** — a completed `manimgx-video` fence loads the workspace MP4 and plays it with native controls.
 
-There is no wrapper tool. The agent calls `manimgx` directly through the shell, and the plugin only supplies the skills and the player.
+There is no wrapper tool. The agent calls `manimgx` directly through the shell, and the plugin only supplies the best-practices skill and the player.
 
 ## Requirements
 
 - DeepSeek Harness `0.2.2-rc.5` or newer.
-- Python 3.13+ and the `manimgx` CLI:
-
-```bash
-uv tool install manimgx
-# or: pipx install manimgx
-# or: python3.13 -m pip install --user manimgx
-manimgx --version
-```
-
-If `manimgx` is missing, just ask DSH to render an animation — the install skill handles discovery and setup.
+- A working [`manimgx`](https://manimgx.academa.ai) CLI on the machine. The agent runs it directly; the plugin does not bundle it.
 
 ## Install
 
@@ -43,13 +33,7 @@ Ask for an animation, for example:
 
 > Animate Euler's formula with a rotating vector on the complex plane, then reveal e^(iπ) + 1 = 0.
 
-The agent will write `scene.py`, render it with:
-
-```bash
-manimgx render scene.py Euler -r 1920x1080 --fps 60 --preset medium
-```
-
-and put the result in the reply as a `manimgx-video` fence:
+The agent writes the scene, runs `manimgx`, and puts the result in the reply as a `manimgx-video` fence:
 
 ````markdown
 ```manimgx-video

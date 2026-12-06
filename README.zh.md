@@ -2,13 +2,12 @@
 
 [English](README.md) | **简体中文**
 
-给 DeepSeek Harness 用的 ManimGX 插件：安装本地渲染器、编写 ManimGX 场景，并在回复里直接预览渲染出的 MP4。
+给 DeepSeek Harness 用的 ManimGX 插件：用最佳实践技能写出更好的场景，并在回复里直接预览渲染出的 MP4。
 
 ![ManimGX 渲染的欧拉公式动画六帧分镜](docs/demo-storyboard.png)
 
 ## 功能
 
-- **`manimgx-install` 技能** — 检查、安装并验证 `manimgx` 命令行工具。
 - **`manimgx-best-practices` 技能** — ManimGX 场景编写、Typst 数学公式、相机、3D、渲染与检查规则。
 - **回复内视频预览** — 完整的 `manimgx-video` 围栏会读取工作区中的 MP4，并用原生控件播放。
 
@@ -17,16 +16,7 @@
 ## 环境要求
 
 - DeepSeek Harness `0.2.2-rc.5` 或更新版本。
-- Python 3.13+ 和 `manimgx` 命令行工具：
-
-```bash
-uv tool install manimgx
-# 或：pipx install manimgx
-# 或：python3.13 -m pip install --user manimgx
-manimgx --version
-```
-
-如果本机没有 `manimgx`，直接让 DSH 渲染动画即可，安装技能会负责查找和配置。
+- 本机有可用的 [`manimgx`](https://manimgx.academa.ai) 命令行工具。Agent 会直接调用它，插件不打包渲染器。
 
 ## 安装
 
@@ -43,13 +33,7 @@ npm 包发布后，直接填 `dsh-manim` 也可以；本地目录路径同样支
 
 > 用复平面上的旋转向量演示欧拉公式，最后显示 e^(iπ) + 1 = 0。
 
-Agent 会写出 `scene.py`，用下面的命令渲染：
-
-```bash
-manimgx render scene.py Euler -r 1920x1080 --fps 60 --preset medium
-```
-
-然后把结果放进回复：
+Agent 会写出场景、调用 `manimgx`，然后把结果放进回复：
 
 ````markdown
 ```manimgx-video

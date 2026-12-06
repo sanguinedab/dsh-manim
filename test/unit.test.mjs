@@ -53,7 +53,6 @@ test('every packaged skill has a kebab-case name and a description', async () =>
   const { readdir } = await import('node:fs/promises');
   const entries = await readdir(skillsDirectory, { withFileTypes: true });
 
-  assert.ok(entries.some((entry) => entry.name === 'manimgx-install'));
   assert.ok(entries.some((entry) => entry.name === 'manimgx-best-practices'));
 
   for (const entry of entries.filter((candidate) => candidate.isDirectory())) {

@@ -1,10 +1,9 @@
 /**
  * dsh-manim — ManimGX skills for DeepSeek Harness.
  *
- * The bundle stays thin: it teaches the agent how to install manimgx and how
- * to author ManimGX scenes, then lets the agent call the `manimgx` CLI
- * directly. Rendered MP4s are shown inline by the client-side
- * `manimgx-video` fence.
+ * The bundle stays thin: it adds a ManimGX authoring best-practices skill and
+ * lets the agent call the `manimgx` CLI directly. Rendered MP4s are shown
+ * inline by the client-side `manimgx-video` fence.
  *
  * @module dsh-manim
  */

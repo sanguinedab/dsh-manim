@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "ManimGX videos",
-    "description": "Adds skills for installing manimgx and authoring ManimGX scenes, and plays rendered MP4s inline in chat through a manimgx-video fence. The agent calls the local manimgx CLI directly; there is no wrapper tool and nothing leaves the machine.",
+    "description": "Adds a ManimGX scene-authoring best-practices skill and plays rendered MP4s inline in chat through a manimgx-video fence. The agent calls the local manimgx CLI directly; there is no wrapper tool and nothing leaves the machine.",
     "detail": "docs/DETAIL.md"
   }
 }
