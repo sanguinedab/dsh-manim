@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres
 to [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-06
+
+### Fixed
+
+- Unwrap the `RemoteResult` returned by `workspaceFiles.readBytes` before
+  decoding video bytes. The 0.2.0 player passed `{ ok, value }` to the byte
+  decoder and failed with "Unexpected video payload" for every real video.
+- Report the remote failure message when a read is rejected instead of showing
+  a generic load error.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added

@@ -129,3 +129,66 @@ test('the plugin module loads and exports apply', async () => {
   assert.equal(typeof module.apply, 'function');
   assert.equal(module.name, 'dsh-manimgx');
 });
+
+test('video fence unwraps a RemoteResult and renders the player', async () => {
+  const source = await read('client.js');
+  const definitions = [];
+  const sandbox = {
+    window: { __ModuleLoader__: { load: (definition) => definitions.push(definition) } },
+    document: { documentElement: { lang: 'en' } },
+    navigator: { language: 'en' },
+    AbortController,
+    Blob,
+    URL: { createObjectURL: () => 'blob:test-video', revokeObjectURL: () => {} },
+    Uint8Array,
+    atob,
+  };
+  vm.runInNewContext(source, sandbox);
+
+  const states = [];
+  const refs = [];
+  const effects = [];
+  let hookIndex = 0;
+  const React = {
+    createElement: (type, props, ...children) => ({ type, props, children }),
+    useEffect: (effect) => effects.push(effect),
+    useRef: (value) => {
+      const index = hookIndex++;
+      refs[index] ??= { current: value };
+      return refs[index];
+    },
+    useState: (value) => {
+      const index = hookIndex++;
+      if (!(index in states)) states[index] = value;
+      return [states[index], (next) => { states[index] = next; }];
+    },
+  };
+  const module = definitions[0].factory(() => React);
+  const registered = [];
+  module.apply({
+    remote: { workspaceFiles: { readBytes: () => {} } },
+    slots: {
+      inject: (_name, factory) => factory(),
+      register: (definition, component) => registered.push({ definition, component }),
+    },
+  });
+  const VideoFence = registered[0].component;
+  const props = {
+    code: 'clip.mp4\nA caption',
+    streaming: false,
+    load: async () => ({ ok: true, value: { data: new Uint8Array([1, 2, 3]) } }),
+  };
+
+  hookIndex = 0;
+  VideoFence(props);
+  const cleanup = effects[0]();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  hookIndex = 0;
+  const tree = VideoFence(props);
+
+  assert.equal(tree.type, 'figure');
+  assert.equal(tree.children[0].type, 'video');
+  assert.equal(tree.children[0].props.src, 'blob:test-video');
+  assert.equal(tree.children[1].children[0], 'A caption');
+  cleanup();
+});

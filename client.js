@@ -50,6 +50,18 @@ window.__ModuleLoader__.load({
       return !path.split(/[\\/]/).includes('..')
     }
 
+    function unwrapRemote(result) {
+      if (result !== null && typeof result === 'object' && result.ok === false) {
+        const error = result.error
+        const message = error && typeof error === 'object' ? error.message || error.code : error
+        throw new Error(message || 'Video read failed')
+      }
+      if (result !== null && typeof result === 'object' && result.ok === true && 'value' in result) {
+        return result.value
+      }
+      return result
+    }
+
     function bytesOf(value) {
       if (value instanceof Uint8Array) return value
       if (value instanceof ArrayBuffer) return new Uint8Array(value)
@@ -112,7 +124,8 @@ window.__ModuleLoader__.load({
           .then(() => loadRef.current(src, controller.signal))
           .then((result) => {
             if (cancelled) return
-            const bytes = bytesOf(result && typeof result === 'object' && 'data' in result ? result.data : result)
+            const payload = unwrapRemote(result)
+            const bytes = bytesOf(payload && typeof payload === 'object' && 'data' in payload ? payload.data : payload)
             if (bytes.byteLength === 0) throw new Error('Empty video file')
             url = URL.createObjectURL(new Blob([bytes], { type: mimeOf(src) }))
             setState({ kind: 'ready', url, caption: parsed.caption })
