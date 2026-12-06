@@ -39,6 +39,7 @@
     "icon.svg",
     "skills",
     "LICENSE",
+    "README.zh.md",
     "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {

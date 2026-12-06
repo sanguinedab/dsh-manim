@@ -1,1 +1,1 @@
-![Three frames of a rendered animation — a circle, a parabola, and a play triangle — as a storyboard contact sheet](preview.svg)
+![Three storyboard frames showing a sine wave being drawn, a tangent line, and a filled area, above a playback timeline](preview.svg)

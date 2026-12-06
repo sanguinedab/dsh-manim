@@ -6,6 +6,17 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Rewrote the README around install and first use, and added a Simplified
+  Chinese translation in `README.zh.md`.
+- Pointed manimgx links at its documentation (`manimgx.academa.ai`) and listed
+  the supported install methods: npm, GitHub repository, or local directory.
+- Replaced the sparse 720p demo storyboard with a six-frame 1080p Euler's
+  formula scene (`examples/euler.py`); every play ending now carries content.
+- Redrew the plugin detail preview as a three-frame storyboard with a player
+  timeline, and updated the English and Chinese alt text to match it.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added

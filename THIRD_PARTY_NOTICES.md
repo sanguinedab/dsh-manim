@@ -4,7 +4,7 @@
 
 ## ManimGX / manimgx
 
-The plugin renders through the [manimgx](https://manimgx.dev) command-line engine, which is a separate program the user installs. `render_manim` only invokes it; `manimgx` itself is not distributed with this package.
+The plugin renders through the [manimgx](https://manimgx.academa.ai) command-line engine, which is a separate program the user installs. `render_manim` only invokes it; `manimgx` itself is not distributed with this package.
 
 ## manim_skill — manim-composer
 

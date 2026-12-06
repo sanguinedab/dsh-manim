@@ -16,7 +16,7 @@ output="${3:-docs/demo.gif}"
 
 manimgx="${MANIMGX_BIN:-manimgx}"
 if ! command -v "$manimgx" >/dev/null 2>&1 && [ ! -x "$manimgx" ]; then
-  echo "manimgx not found: install it (https://manimgx.dev) or set MANIMGX_BIN." >&2
+  echo "manimgx not found: install it (https://manimgx.academa.ai) or set MANIMGX_BIN." >&2
   exit 1
 fi
 if ! command -v ffmpeg >/dev/null 2>&1; then
