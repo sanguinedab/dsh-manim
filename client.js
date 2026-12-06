@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: `dsh-manim`,
+  id: `dsh-manimgx`,
   factory: (require) => {
     var module = { exports: {} }
     var exports = module.exports
@@ -164,7 +164,7 @@ window.__ModuleLoader__.load({
           {
             name: `conversation.chat.markdown.fence`,
             key: FENCE,
-            id: `dsh-manim/fence/video`,
+            id: `dsh-manimgx/fence/video`,
             inject: (sessionId) => ({
               load: (path, signal) => ctx.remote.workspaceFiles.readBytes(sessionId, path, {}, signal),
             }),

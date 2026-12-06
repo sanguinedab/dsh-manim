@@ -1,5 +1,5 @@
 {
-  "name": "dsh-manim",
+  "name": "dsh-manimgx",
   "version": "0.2.0",
   "description": "DeepSeek Harness bundle for ManimGX: a scene-authoring best-practices skill plus inline preview of rendered MP4s in chat.",
   "license": "MIT",
@@ -18,11 +18,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sanguinedab/dsh-manim.git"
+    "url": "git+https://github.com/sanguinedab/dsh-manimgx.git"
   },
-  "homepage": "https://github.com/sanguinedab/dsh-manim#readme",
+  "homepage": "https://github.com/sanguinedab/dsh-manimgx#readme",
   "bugs": {
-    "url": "https://github.com/sanguinedab/dsh-manim/issues"
+    "url": "https://github.com/sanguinedab/dsh-manimgx/issues"
   },
   "engines": {
     "node": ">=20"

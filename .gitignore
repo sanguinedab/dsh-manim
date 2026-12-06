@@ -1,5 +1,6 @@
 node_modules/
 .dsh-manim/
+.dsh-manimgx/
 *.log
 .DS_Store
 coverage/

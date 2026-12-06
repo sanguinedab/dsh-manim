@@ -11,7 +11,7 @@ const read = (relativePath) => readFile(path.join(packageRoot, relativePath), 'u
 test('manifest declares a DSH bundle with host and client entries', async () => {
   const manifest = JSON.parse(await read('package.json'));
 
-  assert.equal(manifest.name, 'dsh-manim');
+  assert.equal(manifest.name, 'dsh-manimgx');
   assert.equal(manifest.license, 'MIT');
   assert.ok(manifest.dsh?.bundle?.patch, 'dsh.bundle.patch is declared');
   assert.equal(manifest.dsh?.client?.platform, 'web');
@@ -33,7 +33,7 @@ test('patch row enables the plugin without render config', async () => {
   const patch = await read('cordis.patch.yml');
 
   assert.match(patch, /^\s*-\s*insert:/m);
-  assert.match(patch, /name: dsh-manim/);
+  assert.match(patch, /name: dsh-manimgx/);
   assert.doesNotMatch(patch, /manimgxPath:/);
 });
 
@@ -91,7 +91,7 @@ test('client bundle boots with a minimal module loader and registers the fence',
 
   vm.runInNewContext(source, sandbox);
   assert.equal(definitions.length, 1);
-  assert.equal(definitions[0].id, 'dsh-manim');
+  assert.equal(definitions[0].id, 'dsh-manimgx');
 
   const React = {
     createElement: () => null,
@@ -127,5 +127,5 @@ test('the plugin module loads and exports apply', async () => {
   const module = await import(path.join(packageRoot, 'index.js'));
 
   assert.equal(typeof module.apply, 'function');
-  assert.equal(module.name, 'dsh-manim');
+  assert.equal(module.name, 'dsh-manimgx');
 });

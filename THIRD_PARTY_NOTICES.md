@@ -1,6 +1,6 @@
 # Third-party notices
 
-`dsh-manim` is MIT licensed (see `LICENSE`). It bundles or adapts the following projects:
+`dsh-manimgx` is MIT licensed (see `LICENSE`). It bundles or adapts the following projects:
 
 ## ManimGX / manimgx
 

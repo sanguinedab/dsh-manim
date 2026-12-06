@@ -41,14 +41,14 @@ Use `draft` while iterating and `high` for the final render.
 
 ### Preview the MP4 inline
 
-`dsh-manim` renders a `manimgx-video` fence in two ways: while streaming it
+`dsh-manimgx` renders a `manimgx-video` fence in two ways: while streaming it
 shows the code, and when complete it loads the workspace file and shows a
 `<video controls>` player. Emit the path relative to the workspace on the first
 line; an optional second line becomes the caption:
 
 ````markdown
 ```manimgx-video
-.dsh-manim/20261206-120000-Euler/video.mp4
+.dsh-manimgx/20261206-120000-Euler/video.mp4
 Euler's formula, rendered with ManimGX
 ```
 ````
@@ -61,7 +61,7 @@ the `present` tool instead.
 ### Reply recipe
 
 1. Render with `manimgx render` using an absolute or workspace-relative path.
-2. Keep the `scene.py` and the MP4 together under `.dsh-manim/<timestamp>-<Scene>/`.
+2. Keep the `scene.py` and the MP4 together under `.dsh-manimgx/<timestamp>-<Scene>/`.
 3. Optionally embed `video.storyboard.png` to show the keyframes.
 4. Add the `manimgx-video` fence with the relative MP4 path and a short caption.
 5. Mention the scene file and render command so the result is reproducible.

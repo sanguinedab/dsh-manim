@@ -1,11 +1,11 @@
 /**
- * dsh-manim — ManimGX skills for DeepSeek Harness.
+ * dsh-manimgx — ManimGX skills for DeepSeek Harness.
  *
  * The bundle stays thin: it adds a ManimGX authoring best-practices skill and
  * lets the agent call the `manimgx` CLI directly. Rendered MP4s are shown
  * inline by the client-side `manimgx-video` fence.
  *
- * @module dsh-manim
+ * @module dsh-manimgx
  */
 
 import { readFileSync, readdirSync } from 'node:fs'
@@ -13,14 +13,14 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /** Stable loader identity. */
-export const name = 'dsh-manim'
+export const name = 'dsh-manimgx'
 
 /** The only host service this plugin needs is the skill registry. */
 export const inject = ['skills']
 
 const PLUGIN_ROOT = dirname(fileURLToPath(import.meta.url))
 const SKILLS_DIR = join(PLUGIN_ROOT, 'skills')
-const PROVIDER = 'dsh-manim'
+const PROVIDER = 'dsh-manimgx'
 
 /**
  * Register the packaged ManimGX skills.

@@ -1,4 +1,4 @@
-# dsh-manim
+# dsh-manimgx
 
 **English** | [简体中文](README.zh.md)
 
@@ -21,11 +21,11 @@ There is no wrapper tool. The agent calls `manimgx` directly through the shell, 
 ## Install
 
 1. Open **Plugins** in the DSH sidebar and choose **Add plugin**.
-2. Paste the repository URL:
-   `https://github.com/sanguinedab/dsh-manim`
+2. Paste `dsh-manimgx`, or the repository URL:
+   `https://github.com/sanguinedab/dsh-manimgx`
 3. Install, then enable **ManimGX videos**.
 
-The npm name `dsh-manim` will work the same way once the package is published. A local checkout path also works. There is nothing to configure.
+A local checkout path also works. There is nothing to configure.
 
 ## Use
 
@@ -37,7 +37,7 @@ The agent writes the scene, runs `manimgx`, and puts the result in the reply as 
 
 ````markdown
 ```manimgx-video
-.dsh-manim/20261206-120000-Euler/video.mp4
+.dsh-manimgx/20261206-120000-Euler/video.mp4
 Euler's formula, rendered with ManimGX
 ```
 ````

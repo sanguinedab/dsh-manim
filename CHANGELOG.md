@@ -22,6 +22,8 @@ to [Semantic Versioning](https://semver.org/).
 - Rewrote both READMEs around the two remaining pieces: the authoring
   best-practices skill and inline video preview.
 - Bumped the package to 0.2.0 and simplified the plugin row to no configuration.
+- Renamed the package and repository to `dsh-manimgx` to avoid the generic
+  `dsh-manim` name used by another plugin.
 - Replaced the sparse 720p demo storyboard with a six-frame 1080p Euler's
   formula scene (`examples/euler.py`).
 - Redrew the plugin detail preview as a three-frame storyboard with a player
@@ -43,7 +45,7 @@ to [Semantic Versioning](https://semver.org/).
   (1920x1080/60/medium) presets, per-call `resolution` / `fps` overrides, timeout
   and abort handling, and a log tail in the error response so the agent can fix a
   scene and retry in the same turn. Writes `scene.py`, `video.mp4` and
-  `video.storyboard.png` under `.dsh-manim/<timestamp>-<Scene>/`.
+  `video.storyboard.png` under `.dsh-manimgx/<timestamp>-<Scene>/`.
 - `manimgx-best-practices` skill: 14 authoring rules plus examples and templates,
   adapted from the ManimGX skill built for chalk (MIT).
 - `manim-composer` skill: scene-by-scene planning before code, adapted from

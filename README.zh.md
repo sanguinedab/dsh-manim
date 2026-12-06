@@ -1,4 +1,4 @@
-# dsh-manim
+# dsh-manimgx
 
 [English](README.md) | **简体中文**
 
@@ -21,11 +21,11 @@
 ## 安装
 
 1. 在 DSH 侧边栏打开 **插件**，点击 **添加插件**。
-2. 粘贴仓库地址：
-   `https://github.com/sanguinedab/dsh-manim`
+2. 填 `dsh-manimgx`，或粘贴仓库地址：
+   `https://github.com/sanguinedab/dsh-manimgx`
 3. 安装，然后启用 **ManimGX 动画**。
 
-npm 包发布后，直接填 `dsh-manim` 也可以；本地目录路径同样支持。没有任何配置项。
+本地目录路径同样支持。没有任何配置项。
 
 ## 使用
 
@@ -37,7 +37,7 @@ Agent 会写出场景、调用 `manimgx`，然后把结果放进回复：
 
 ````markdown
 ```manimgx-video
-.dsh-manim/20261206-120000-Euler/video.mp4
+.dsh-manimgx/20261206-120000-Euler/video.mp4
 欧拉公式，由 ManimGX 渲染
 ```
 ````
