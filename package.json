@@ -1,0 +1,53 @@
+{
+  "name": "dsh-manim",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: ManimGX authoring skills and a local render_manim tool that renders math and science animations in chat.",
+  "license": "MIT",
+  "author": "abab",
+  "type": "module",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "manim",
+    "manimgx",
+    "math",
+    "animation",
+    "skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanguinedab/dsh-manim.git"
+  },
+  "homepage": "https://github.com/sanguinedab/dsh-manim#readme",
+  "bugs": {
+    "url": "https://github.com/sanguinedab/dsh-manim/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "skills",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js",
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+- insert:
+    - id: dsh-manim
+      name: dsh-manim
+      config:
+        # Absolute path to the manimgx executable. Leave empty to auto-detect:
+        # MANIMGX_BIN, PATH, <workspace>/.tools/uv-tools/manimgx/bin/manimgx, uv and cargo bins.
+        manimgxPath: ""
+        timeoutMs: 300000

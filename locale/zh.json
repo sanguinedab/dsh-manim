@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Manim 动画",
+    "description": "内置 ManimGX 场景编写与叙事规划技能，并通过 render_manim 工具在本机把场景渲染成 MP4。每次渲染会把 scene.py、video.mp4 和分镜图写入工作区的 .dsh-manim/ 目录；在回答中内嵌分镜图，并把视频作为文件交给用户。渲染依赖本机 manimgx 可执行文件，未在 PATH 时可在插件配置的 manimgxPath 指定。所有计算都在本机完成，不会上传。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
